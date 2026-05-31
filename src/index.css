@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-night-950 text-bronze-100 antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  * {
+    @apply border-bronze-700/30;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-night-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-bronze-700/50 rounded-full hover:bg-bronze-600/50;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-bronze-500/50;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-runnable-track {
+    @apply bg-night-800 h-2 rounded-full;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    @apply w-4 h-4 bg-bronze-500 rounded-full -mt-1 shadow-lg shadow-bronze-500/30;
+    transition: transform 0.15s ease;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  input[type="range"]::-moz-range-track {
+    @apply bg-night-800 h-2 rounded-full;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    @apply w-4 h-4 bg-bronze-500 rounded-full border-0 shadow-lg shadow-bronze-500/30;
+    transition: transform 0.15s ease;
+  }
+
+  input[type="range"]::-moz-range-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .bronze-text-shadow {
+    text-shadow: 0 0 20px rgba(212, 165, 116, 0.3);
+  }
+
+  .panel-glass {
+    @apply bg-night-900/90 backdrop-blur-sm border border-bronze-700/50 rounded-lg shadow-lg;
+  }
+
+  .btn-primary {
+    @apply bg-bronze-600 hover:bg-bronze-500 text-white rounded-lg transition-colors font-medium;
+  }
+
+  .btn-secondary {
+    @apply bg-night-800 hover:bg-night-700 text-bronze-300 rounded-lg transition-colors;
+  }
+
+  .btn-danger {
+    @apply bg-cinnabar-500 hover:bg-cinnabar-600 text-white rounded-lg transition-colors font-medium;
+  }
+}
+
+@layer utilities {
+  .animate-twinkle {
+    animation: twinkle 3s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
